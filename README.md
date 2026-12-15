@@ -136,22 +136,24 @@ Linux.
 
 ## Use with pre-commit
 
-The repo ships a [pre-commit](https://pre-commit.com) hook that scans the `.txt`, `.md` and
-`.prompt` files you change and shows their tokens, cost and possible savings. It only reads
-files, so it never rewrites a prompt, and it stays offline.
+The repo ships a [pre-commit](https://pre-commit.com) hook that scans the `.txt`, `.md`,
+`.prompt` and Jinja template (`.jinja`, `.jinja2`, `.j2`) files you change and shows their
+tokens, cost and possible savings on every commit (`verbose: true` makes pre-commit display
+the hook's output instead of hiding it). It only reads files, so it never rewrites a prompt,
+and it stays offline.
 
 ```yaml
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/behrouzbk/tokensaver
-    rev: main  # or a release tag that includes the hook
+    rev: v0.10.0  # first release with the hook
     hooks:
       - id: tokensaver-scan
         # args: [-m, claude-sonnet-5-5]   # optional, default: gpt-4o
 ```
 
-Then `pre-commit run --all-files`. The hook only reports; it never edits files and never
-blocks a commit because of what it finds.
+Then `pre-commit run --all-files`. Run `pre-commit autoupdate` to move to newer tags. The
+hook only reports; it never edits files and never blocks a commit because of what it finds.
 
 ## Quick start (2 minutes)
 
